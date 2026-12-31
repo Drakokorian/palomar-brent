@@ -1,0 +1,105 @@
+version: v0.4
+project:
+  name: Parity of constant terms of reciprocal divisor-sum series
+  description: The parity of the constant coefficient of a reciprocal power of a divisor-sum series
+    satisfies both clauses of Barry Brent’s Conjecture 8.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+sources:
+- title: Parity of constant terms of reciprocal divisor-sum series
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12672v1
+  location: https://hexagonmath.org/2612.12672v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: On the constant terms of certain Laurent series
+  id: https://doi.org/10.20944/preprints202306.1164.v6
+  type: paper
+  relationship: background
+  note: Barry Brent formulated Conjecture 8 in Section 7.
+- title: Brent’s experimental notebooks
+  id: https://github.com/barry314159a/NewmanShanks/tree/main/conjectures%26remarks/conjecture%208
+  type: other
+  relationship: background
+  note: Brent supplied the earlier numerical computations.
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12672v1
+  relationship: adapts
+  note: The Lean 4.19.0 source was combined into one public module and ported to Lean 4.37.1. The
+    port updates coefficient, derivative, residue and induction APIs.
+status:
+  scope: For every positive exponent n the constant term for divisor counts is odd exactly when
+    3 divides n. For sums of divisors it is always odd. Both statements concern integral Laurent
+    series.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint describes AI assistance with the mathematics, formalization and writing under
+    human direction. It does not specify the original model version. OpenAI Codex (GPT-6) packaged
+    the proof for Lean 4.37.1, prepared the standalone statement and ran local checks. Daniel Cahill
+    directed the research. No independent human peer review or priority determination is claimed.
+fidelity:
+  divergences: For every positive exponent n the constant term for divisor counts is odd exactly
+    when 3 divides n. For sums of divisors it is always odd. Both statements concern integral Laurent
+    series.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: ZNEW06
+  statements:
+  - source: Conjecture 8, both assertions
+    lean: ZNEW06.Brent_Conjecture8
+    module: Solution
+    status: proved
+    note: For every positive exponent n the constant term for divisor counts is odd exactly when
+      3 divides n. For sums of divisors it is always odd. Both statements concern integral Laurent
+      series.
+  - source: Uniqueness of the Laurent reciprocal
+    lean: ZNEW06.reciprocal_unique
+    module: Solution
+    status: proved
+    note: For every positive exponent n the constant term for divisor counts is odd exactly when
+      3 divides n. For sums of divisors it is always odd. Both statements concern integral Laurent
+      series.
+  - source: Inverse identity
+    lean: ZNEW06.reciprocal_is_inverse
+    module: Solution
+    status: proved
+    note: For every positive exponent n the constant term for divisor counts is odd exactly when
+      3 divides n. For sums of divisors it is always odd. Both statements concern integral Laurent
+      series.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
